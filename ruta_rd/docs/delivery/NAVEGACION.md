@@ -8,8 +8,8 @@ actualizar. Llegar requiere progreso real, sin confirmar por deriva en reposo.
 
 En receptores como el RVVL 7, incertidumbre de velocidad superior a 0,5 m/s no
 descarta por sí sola el reposo: se confirma con varias lecturas consecutivas.
-Se mantiene la flecha dentro del ruido posicional hasta detectar movimiento o
-desplazamiento suficiente. Estado del GPS incluye cuántas lecturas se retienen
+Se mantiene el último punto mientras siga confirmado el reposo; el movimiento
+medido permite actualizar. Estado del GPS incluye cuántas lecturas se retienen
 y cuántas actualizan la posición, para comparar receptor y comportamiento de app.
 
 La consulta precisa de origen usa el mismo proveedor satelital que la navegación
