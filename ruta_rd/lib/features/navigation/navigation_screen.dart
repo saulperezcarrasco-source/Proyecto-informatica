@@ -182,7 +182,9 @@ class _NavigationScreenState extends State<NavigationScreen>
                                       },
                                       child: const Text('Activar ubicación'),
                                     ),
-                                  if (nav.offRoute && nav.position != null)
+                                  if (nav.offRoute &&
+                                      nav.position != null &&
+                                      nav.hasReliablePosition)
                                     FilledButton.icon(
                                       onPressed: () {
                                         widget.home.selectAndRoute(

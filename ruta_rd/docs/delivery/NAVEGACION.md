@@ -1,4 +1,10 @@
-# Navegación y búsqueda nacional — 1.6.2-demo+14
+# Navegación y búsqueda nacional — 1.6.3-demo+15
+
+Si el GPS salta mientras sigue informando reposo confirmado, se mantiene el
+último punto y no se descuenta distancia. Al empeorar la señal se amplía el
+radio de incertidumbre y se muestra la última posición conocida; no se afirma
+que el punto retenido siga siendo preciso. El movimiento medido vuelve a
+actualizar. Llegar requiere progreso real, sin confirmar por deriva en reposo.
 
 En receptores como el RVVL 7, incertidumbre de velocidad superior a 0,5 m/s no
 descarta por sí sola el reposo: se confirma con varias lecturas consecutivas.

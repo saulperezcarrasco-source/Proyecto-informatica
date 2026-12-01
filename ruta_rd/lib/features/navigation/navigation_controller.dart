@@ -372,24 +372,50 @@ class NavigationController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    if (reading.accuracy > 35) {
-      _stationaryFixes = 0;
-      lastFix = stamp;
-      _lastSampleMillis = sampleMillis;
-      accuracy = reading.accuracy;
-      _guidanceReliable = false;
-      _uncertainPosition = accuracy <= 200 ? reading.coordinate : null;
-      status =
-          'Ubicación aproximada: ±${accuracy.round()} m. Avance en espera.';
-      notifyListeners();
-      return;
-    }
     final step = _trustedRaw == null
         ? 0.0
         : meters(_trustedRaw!, reading.coordinate);
     final elapsed = _trustedSampleMillis == null
         ? 0.0
         : (sampleMillis - _trustedSampleMillis!) / 1000;
+    final gap = _lastSampleMillis == null
+        ? double.infinity
+        : (sampleMillis - _lastSampleMillis!) / 1000;
+    final stillCandidate =
+        reading.speed != null &&
+        reading.speedAccuracy != null &&
+        reading.speed!.isFinite &&
+        reading.speedAccuracy!.isFinite &&
+        reading.speed! >= 0 &&
+        reading.speed! <= .2 &&
+        reading.speedAccuracy! >= 0 &&
+        reading.speedAccuracy! <= 1.5;
+    if (!stillCandidate || gap > 15) _stationaryFixes = 0;
+    if (stillCandidate) _stationaryFixes++;
+    final confirmedRest = stillCandidate && _stationaryFixes >= 3;
+    final stationary =
+        stillCandidate && (reading.speedAccuracy! <= .5 || confirmedRest);
+    if (reading.accuracy > 35) {
+      final keepPosition = confirmedRest && position != null;
+      lastFix = stamp;
+      _lastSampleMillis = sampleMillis;
+      accuracy = reading.accuracy + (keepPosition ? step : 0);
+      _guidanceReliable = false;
+      _uncertainPosition = keepPosition
+          ? null
+          : accuracy <= 200
+          ? reading.coordinate
+          : null;
+      if (keepPosition) {
+        _trustedSampleMillis = sampleMillis;
+        _heldFixes++;
+      }
+      status = keepPosition
+          ? 'Señal GPS débil. Última posición estable (±${accuracy.round()} m).'
+          : 'Ubicación aproximada: ±${accuracy.round()} m. Avance en espera.';
+      notifyListeners();
+      return;
+    }
     final maximumSpeed = switch (route.mode) {
       TravelMode.walking => 8.0,
       TravelMode.bicycle => 25.0,
@@ -409,41 +435,29 @@ class NavigationController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    final stillCandidate =
-        reading.speed != null &&
-        reading.speedAccuracy != null &&
-        reading.speed!.isFinite &&
-        reading.speedAccuracy!.isFinite &&
-        reading.speed! >= 0 &&
-        reading.speed! <= .2 &&
-        reading.speedAccuracy! >= 0 &&
-        reading.speedAccuracy! <= 1.5;
-    if (!stillCandidate || elapsed > 15) _stationaryFixes = 0;
-    if (stillCandidate) _stationaryFixes++;
-    // Real RVVL 7 fixes report zero speed with uncertainty around 0.85 m/s.
-    // The former 0.5 m/s ceiling repeatedly released a stationary marker.
-    // Moderate uncertainty needs three consecutive still readings; measured
-    // movement, lost precision or displacement beyond the noise radius unlocks.
-    final stationary =
-        stillCandidate &&
-        (reading.speedAccuracy! <= .5 || _stationaryFixes >= 3);
+    // Confirmed zero speed survives noisy position corrections: a GPS jump
+    // while standing still is not physical progress. Enlarge uncertainty when
+    // retaining a point that disagrees with the receiver; never call it precise.
     final noiseRadius = math.max(8.0, reading.accuracy + accuracy.clamp(0, 35));
     final atDestination =
         remainingMeters <= 20 && meters(reading.coordinate, destination) <= 10;
     if (_trustedRaw != null &&
         stationary &&
-        step <= noiseRadius &&
-        !atDestination) {
+        (step <= noiseRadius || confirmedRest) &&
+        (!atDestination || confirmedRest)) {
       // A receiver reporting credible zero speed must not turn position noise
       // into progress, changing ETA, heading or camera movement.
       lastFix = stamp;
       _lastSampleMillis = sampleMillis;
       _trustedSampleMillis = sampleMillis;
-      accuracy = reading.accuracy;
+      accuracy = reading.accuracy + step;
       _uncertainPosition = null;
-      _guidanceReliable = true;
+      _guidanceReliable = accuracy <= 35;
       _heldFixes++;
-      if (!offRoute && !arrived) {
+      if (!_guidanceReliable) {
+        status =
+            'GPS inestable. Última posición estable (±${accuracy.round()} m).';
+      } else if (!offRoute && !arrived) {
         status = 'Detenido · GPS ±${accuracy.round()} m';
       }
       notifyListeners();

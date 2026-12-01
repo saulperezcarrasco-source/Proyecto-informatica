@@ -1,4 +1,4 @@
-# Estabilidad GPS medida en RVVL 7 — 1.6.2-demo+14
+# Estabilidad GPS medida en RVVL 7 — 1.6.3-demo+15
 
 1/12/2026. Se utilizó el teléfono real autorizado por el usuario, Wingtech
 TMRV075G (RVVL 7), Android 16. No se inyectaron ubicaciones en él.
@@ -37,6 +37,27 @@ La incertidumbre es una estimación estadística del receptor, no un indicador
 binario de que el GPS funcione o falle; consultar
 [Location de Android](https://developer.android.com/reference/android/location/Location).
 No se modifica ni promete mejorar la precisión física del receptor.
+
+## Segundo caso encontrado en el teléfono
+
+La comprobación intermedia de 1.6.2 mantuvo el punto al principio, pero luego
+registró 352 → 309 m estando el teléfono quieto. No se declaró aprobada. Hubo
+una actualización de posición frente a lecturas que seguían mostrando reposo.
+Se añadieron regresiones de pérdida de precisión, salto de 43 m y falsa llegada;
+ambas fallaron con 1.6.2 y pasan con 1.6.3. Suite final: 92 pruebas aprobadas,
+análisis sin incidencias.
+
+Ahora se conserva reposo confirmado mientras llegan lecturas recientes de
+velocidad cero, aunque empeore la precisión de posición. Un salto geométrico
+no representa avance. La incertidumbre del punto retenido incluye su separación
+respecto a la lectura actual y, si supera 35 m, se indica última posición conocida.
+La prueba incluye liberación del ancla al recibir velocidad de movimiento.
+
+También se detectó que `svc data` no desactiva los datos en este Android 16:
+la SIM de datos activa es otra suscripción. Se verificó el comando admitido
+`cmd phone data disable`, obteniendo la suscripción activa deshabilitada y
+`Active default network: none`, y se restauró con `enable`. La primera
+comprobación intermedia fue con Wi-Fi apagado, sin afirmar desconexión total.
 
 ## Alcance
 

@@ -11,6 +11,80 @@ import 'navigation_test.dart' show MovingGps, a, c, route;
 
 void main() {
   test(
+    'pérdida de precisión y salto GPS sin velocidad no descuentan distancia',
+    () async {
+      final gps = MovingGps();
+      final nav = NavigationController(
+        route: route,
+        destination: c,
+        location: gps,
+      )..start();
+      final anchor = Coordinate(lat: a.lat + .0003, lon: a.lon);
+      for (var i = 0; i < 4; i++) {
+        nav.accept(LocationReading(anchor, 12, speed: 0, speedAccuracy: .85));
+      }
+      final held = nav.position;
+      final remaining = nav.remainingMeters;
+      final jump = Coordinate(lat: anchor.lat + 43 / 111320, lon: anchor.lon);
+      nav.accept(LocationReading(jump, 45, speed: 0, speedAccuracy: .85));
+      expect(
+        nav.displayPosition,
+        held,
+        reason: 'No mostrar ruido como ubicación nueva si ya estaba detenido',
+      );
+      nav.accept(LocationReading(jump, 24, speed: 0, speedAccuracy: .55));
+      expect(nav.position, held);
+      expect(
+        nav.remainingMeters,
+        remaining,
+        reason: 'El ajuste de GPS no es un avance físico de 43 m',
+      );
+      expect(
+        nav.hasReliablePosition,
+        isFalse,
+        reason: 'La incertidumbre del punto retenido debe reflejar el salto',
+      );
+      expect(nav.accuracy, greaterThan(40));
+      nav.accept(
+        LocationReading(
+          Coordinate(lat: jump.lat + .00002, lon: jump.lon),
+          12,
+          speed: .4,
+          speedAccuracy: .9,
+        ),
+      );
+      expect(
+        nav.position,
+        isNot(held),
+        reason: 'El movimiento medido libera el punto',
+      );
+      expect(nav.remainingMeters, lessThan(remaining - 20));
+      nav.dispose();
+      await gps.fixes.close();
+    },
+  );
+  test(
+    'GPS que deriva al destino estando detenido no confirma llegada',
+    () async {
+      final gps = MovingGps();
+      final nav = NavigationController(
+        route: route,
+        destination: c,
+        location: gps,
+      )..start();
+      final anchor = Coordinate(lat: c.lat, lon: c.lon - .00018);
+      for (var i = 0; i < 4; i++) {
+        nav.accept(LocationReading(anchor, 5, speed: 0, speedAccuracy: .2));
+      }
+      final remaining = nav.remainingMeters;
+      nav.accept(const LocationReading(c, 5, speed: 0, speedAccuracy: .2));
+      expect(nav.arrived, isFalse);
+      expect(nav.remainingMeters, remaining);
+      nav.dispose();
+      await gps.fixes.close();
+    },
+  );
+  test(
     'traza real RVVL 7 quieto no desplaza la flecha tras confirmar reposo',
     () async {
       final gps = MovingGps();

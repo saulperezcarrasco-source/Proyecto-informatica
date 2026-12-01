@@ -1,5 +1,11 @@
 # Avance
 
+1.6.3-demo+15 (1/12/2026): la prueba física intermedia descubrió un avance falso
+de 43 m durante reposo. Se conserva el ancla ante pérdida de precisión y saltos
+sin movimiento, se amplía su incertidumbre sin precisión falsa y se evita llegada
+por deriva. Las regresiones fallaron antes y pasan ahora; 92 pruebas aprobadas
+y análisis limpio. Validación física final en curso, sin dar por bueno el primer intento.
+
 1.6.2-demo+14 (1/12/2026): medición en RVVL 7/TMRV075G real Android 16;
 instalación previa era 1.5.1. GPS interior sin primer fix; junto a ventana
 entregó posiciones. Traza quieto de 50 lecturas/57 s detecta que incertidumbre

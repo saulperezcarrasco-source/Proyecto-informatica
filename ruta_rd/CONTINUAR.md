@@ -5,7 +5,7 @@ Antecedente del 20/11/2026: versión `1.0.1-demo+3`, main. Código de ese APK un
 documentación y evidencia. La etiqueta anterior `v1.0.0-demo` identifica la
 entrega histórica x64, no la actualización universal para teléfonos.
 
-Versión vigente: `1.6.2-demo+14`. El manifiesto de la entrega identifica el commit
+Versión vigente: `1.6.3-demo+15`. El manifiesto de la entrega identifica el commit
 compilado. Añade NavigationController/NavigationScreen para seguimiento GPS en
 primer plano y NationalSearch para 95.118 registros de RD en un isolate. Los
 datos comprimidos están en assets/search/places.rds: conservar esa extensión,
@@ -24,6 +24,12 @@ Evidencia vigente: docs/evidence/precision-navegacion.md. Las mediciones de
 REVVL 7 registradas para 1.1 son históricas; esta 1.2 se valida en emulador.
 
 ## Abrir el proyecto
+
+GPS 1.6.3: una pérdida de precisión no equivale a movimiento. Reposo confirmado
+con velocidad cero conserva el último punto y progreso incluso ante un salto
+posicional grande. Amplía la incertidumbre del punto retenido y lo marca como
+última posición conocida si supera 35 m; no muestra precisión falsa. Movimiento
+medido libera el punto. Tampoco se confirma llegada por deriva en reposo.
 
 GPS 1.6.2: se midió el RVVL 7/TMRV075G real con Android 16. Reporta velocidad
 cero con incertidumbre superior al anterior límite de 0,5 m/s; ahora hasta 1,5

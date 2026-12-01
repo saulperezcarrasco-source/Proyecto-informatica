@@ -1,5 +1,12 @@
 # Contratos iniciales
 
+GPS 1.6.3: se confirma reposo por continuidad temporal de lecturas, conservándolo
+ante pérdida de precisión posicional mientras siga reportándose velocidad cero
+creíble. Un salto de coordenadas no descuenta distancia ni confirma llegada por
+sí solo. La incertidumbre mostrada del ancla incluye su separación de la lectura
+actual; por encima de 35 m se marca como última posición conocida. Recalcular
+desde GPS exige una posición fiable.
+
 GPS 1.6.2: reposo con speed <=0,2 m/s y speedAccuracy <=0,5 m/s se conserva
 inmediatamente. Con incertidumbre moderada hasta 1,5 m/s requiere tres lecturas
 consecutivas, siempre dentro del radio de ruido de posición. Incertidumbre
