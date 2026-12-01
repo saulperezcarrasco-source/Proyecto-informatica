@@ -1,5 +1,13 @@
 # Avance
 
+1.6.2-demo+14 (1/12/2026): medición en RVVL 7/TMRV075G real Android 16;
+instalación previa era 1.5.1. GPS interior sin primer fix; junto a ventana
+entregó posiciones. Traza quieto de 50 lecturas/57 s detecta que incertidumbre
+de velocidad >0,5 m/s liberaba el punto. Se añade confirmación de reposo con
+incertidumbre moderada y contadores locales; regresión con traza anonimizada
+falló antes y pasó después. [Evidencia y alcance](evidence/rvvl7-estabilidad-gps.md).
+90 pruebas locales aprobadas y análisis limpio.
+
 1.6.1-demo+13 (26/11/2026): se conserva velocidad/precisión nativa para evitar
 avance por ruido en reposo; origen preciso usa el canal satelital con espera de
 60 s y cancelación real. Se añade Estado del GPS, con diagnóstico local sin

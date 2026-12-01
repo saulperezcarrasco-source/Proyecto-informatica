@@ -233,6 +233,11 @@ class NavigationController extends ChangeNotifier {
   Coordinate? _uncertainPosition, _headingAnchor;
   bool _guidanceReliable = false;
   int _deviationFixes = 0;
+  int _stationaryFixes = 0;
+  int _receivedFixes = 0, _heldFixes = 0, _positionUpdates = 0;
+  String get gpsTelemetry =>
+      'Lecturas recientes: $_receivedFixes; retenidas por reposo: $_heldFixes; '
+      'cambios de posición fiable: $_positionUpdates';
   Object? _lastPresentation;
   int _cameraRevision = 0;
   int get cameraRevision => _cameraRevision;
@@ -292,6 +297,7 @@ class NavigationController extends ChangeNotifier {
       return;
     }
     active = true;
+    _stationaryFixes = 0;
     failure = null;
     if (_lastSampleMillis == null ||
         _sampleClock.elapsedMilliseconds - _lastSampleMillis! > 15000) {
@@ -359,6 +365,7 @@ class NavigationController extends ChangeNotifier {
             sampleMillis <= _lastSampleMillis!)) {
       return;
     }
+    _receivedFixes++;
     if (!inDominicanRepublic(reading.coordinate)) {
       _guidanceReliable = false;
       status = 'Tu ubicación está fuera de RD.';
@@ -366,6 +373,7 @@ class NavigationController extends ChangeNotifier {
       return;
     }
     if (reading.accuracy > 35) {
+      _stationaryFixes = 0;
       lastFix = stamp;
       _lastSampleMillis = sampleMillis;
       accuracy = reading.accuracy;
@@ -401,7 +409,7 @@ class NavigationController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    final stationary =
+    final stillCandidate =
         reading.speed != null &&
         reading.speedAccuracy != null &&
         reading.speed!.isFinite &&
@@ -409,8 +417,16 @@ class NavigationController extends ChangeNotifier {
         reading.speed! >= 0 &&
         reading.speed! <= .2 &&
         reading.speedAccuracy! >= 0 &&
-        reading.speedAccuracy! <= .5 &&
-        reading.speed! + reading.speedAccuracy! < .8;
+        reading.speedAccuracy! <= 1.5;
+    if (!stillCandidate || elapsed > 15) _stationaryFixes = 0;
+    if (stillCandidate) _stationaryFixes++;
+    // Real RVVL 7 fixes report zero speed with uncertainty around 0.85 m/s.
+    // The former 0.5 m/s ceiling repeatedly released a stationary marker.
+    // Moderate uncertainty needs three consecutive still readings; measured
+    // movement, lost precision or displacement beyond the noise radius unlocks.
+    final stationary =
+        stillCandidate &&
+        (reading.speedAccuracy! <= .5 || _stationaryFixes >= 3);
     final noiseRadius = math.max(8.0, reading.accuracy + accuracy.clamp(0, 35));
     final atDestination =
         remainingMeters <= 20 && meters(reading.coordinate, destination) <= 10;
@@ -426,6 +442,7 @@ class NavigationController extends ChangeNotifier {
       accuracy = reading.accuracy;
       _uncertainPosition = null;
       _guidanceReliable = true;
+      _heldFixes++;
       if (!offRoute && !arrived) {
         status = 'Detenido · GPS ±${accuracy.round()} m';
       }
@@ -475,7 +492,11 @@ class NavigationController extends ChangeNotifier {
     } else {
       offRoute = fix.away > 120 || _deviationFixes >= 2;
     }
+    final previousPosition = position;
     position = !offRoute && fix.away <= 12 ? fix.point : reading.coordinate;
+    if (previousPosition == null || meters(previousPosition, position!) >= .5) {
+      _positionUpdates++;
+    }
     double? course;
     if (reading.heading != null && reading.heading!.isFinite) {
       course = reading.heading! % 360;

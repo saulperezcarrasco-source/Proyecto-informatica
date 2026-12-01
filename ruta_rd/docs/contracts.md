@@ -1,5 +1,13 @@
 # Contratos iniciales
 
+GPS 1.6.2: reposo con speed <=0,2 m/s y speedAccuracy <=0,5 m/s se conserva
+inmediatamente. Con incertidumbre moderada hasta 1,5 m/s requiere tres lecturas
+consecutivas, siempre dentro del radio de ruido de posición. Incertidumbre
+desconocida no equivale a cero. Señal imprecisa o interrupción larga reinician
+la confirmación; movimiento medido o desplazamiento fuera del radio permiten
+actualizar. Los contadores de diagnóstico no incluyen coordenadas ni fuerzan
+reconstrucciones de UI por sí solos.
+
 GPS 1.6.1: GpsPlatform.precisePosition usa GPS satelital en Android; la consulta
 aproximada conserva su proveedor compatible. La espera puntual es ahora de 60 s
 y se cancela al editar origen, limpiar o salir. LocationReading incorpora speed

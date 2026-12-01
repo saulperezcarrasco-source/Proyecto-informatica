@@ -1,0 +1,407 @@
+{
+  "device": "TMRV075G Android 16",
+  "date": "2026-12-01",
+  "description": "Real stationary GNSS samples, translated to relative meters; no geographic origin or serial number",
+  "samples": [
+    {
+      "seconds": 0.0,
+      "eastMeters": 0.0,
+      "northMeters": 0.0,
+      "accuracy": 12.014978,
+      "speed": 0.0,
+      "speedAccuracy": 0.23048814
+    },
+    {
+      "seconds": 1.151,
+      "eastMeters": 0.10495,
+      "northMeters": 0.0,
+      "accuracy": 12.04858,
+      "speed": 0.0,
+      "speedAccuracy": 0.24066328
+    },
+    {
+      "seconds": 2.331,
+      "eastMeters": 0.10495,
+      "northMeters": 0.0,
+      "accuracy": 11.896057,
+      "speed": 0.0,
+      "speedAccuracy": 0.2431874
+    },
+    {
+      "seconds": 3.495,
+      "eastMeters": 0.10495,
+      "northMeters": 0.0,
+      "accuracy": 11.8481245,
+      "speed": 0.0,
+      "speedAccuracy": 0.35366204
+    },
+    {
+      "seconds": 4.669,
+      "eastMeters": 0.10495,
+      "northMeters": -0.11132,
+      "accuracy": 11.910069,
+      "speed": 0.0,
+      "speedAccuracy": 0.42848897
+    },
+    {
+      "seconds": 5.828,
+      "eastMeters": 0.2099,
+      "northMeters": -0.11132,
+      "accuracy": 11.660241,
+      "speed": 0.0,
+      "speedAccuracy": 0.43696323
+    },
+    {
+      "seconds": 6.991,
+      "eastMeters": 0.4198,
+      "northMeters": -0.11132,
+      "accuracy": 11.609257,
+      "speed": 0.0,
+      "speedAccuracy": 0.46346366
+    },
+    {
+      "seconds": 8.145,
+      "eastMeters": 0.4198,
+      "northMeters": -0.22264,
+      "accuracy": 11.259769,
+      "speed": 0.0,
+      "speedAccuracy": 0.54579943
+    },
+    {
+      "seconds": 9.331,
+      "eastMeters": 0.4198,
+      "northMeters": -0.22264,
+      "accuracy": 11.211837,
+      "speed": 0.0,
+      "speedAccuracy": 0.58168423
+    },
+    {
+      "seconds": 10.483,
+      "eastMeters": 0.4198,
+      "northMeters": -0.33396,
+      "accuracy": 11.380095,
+      "speed": 0.0,
+      "speedAccuracy": 0.3924419
+    },
+    {
+      "seconds": 11.659,
+      "eastMeters": 0.52475,
+      "northMeters": -0.33396,
+      "accuracy": 11.229921,
+      "speed": 0.0,
+      "speedAccuracy": 0.3505506
+    },
+    {
+      "seconds": 12.821,
+      "eastMeters": 0.52475,
+      "northMeters": -0.44528,
+      "accuracy": 10.984541,
+      "speed": 0.0,
+      "speedAccuracy": 0.22221157
+    },
+    {
+      "seconds": 13.982,
+      "eastMeters": 0.52475,
+      "northMeters": -0.44528,
+      "accuracy": 10.990351,
+      "speed": 0.0,
+      "speedAccuracy": 0.2566486
+    },
+    {
+      "seconds": 15.145,
+      "eastMeters": 0.52475,
+      "northMeters": -0.44528,
+      "accuracy": 11.424494,
+      "speed": 0.0,
+      "speedAccuracy": 0.25451207
+    },
+    {
+      "seconds": 16.301,
+      "eastMeters": 0.52475,
+      "northMeters": -0.5566,
+      "accuracy": 11.245214,
+      "speed": 0.0,
+      "speedAccuracy": 0.35560873
+    },
+    {
+      "seconds": 17.479,
+      "eastMeters": 0.52475,
+      "northMeters": -0.5566,
+      "accuracy": 11.223301,
+      "speed": 0.0,
+      "speedAccuracy": 0.3951891
+    },
+    {
+      "seconds": 18.651,
+      "eastMeters": 0.52475,
+      "northMeters": -0.66792,
+      "accuracy": 10.905777,
+      "speed": 0.0,
+      "speedAccuracy": 0.6293822
+    },
+    {
+      "seconds": 19.809,
+      "eastMeters": 0.52475,
+      "northMeters": -0.66792,
+      "accuracy": 10.8478155,
+      "speed": 0.0,
+      "speedAccuracy": 0.5185419
+    },
+    {
+      "seconds": 20.965,
+      "eastMeters": 0.52475,
+      "northMeters": -0.66792,
+      "accuracy": 10.617287,
+      "speed": 0.0,
+      "speedAccuracy": 0.36463258
+    },
+    {
+      "seconds": 22.128,
+      "eastMeters": 0.52475,
+      "northMeters": -0.66792,
+      "accuracy": 10.52014,
+      "speed": 0.0,
+      "speedAccuracy": 0.18651374
+    },
+    {
+      "seconds": 23.285,
+      "eastMeters": 0.73465,
+      "northMeters": 0.22264,
+      "accuracy": 10.373347,
+      "speed": 0.0,
+      "speedAccuracy": 0.26100612
+    },
+    {
+      "seconds": 24.449,
+      "eastMeters": 0.73465,
+      "northMeters": 0.22264,
+      "accuracy": 10.348077,
+      "speed": 0.0,
+      "speedAccuracy": 0.208041
+    },
+    {
+      "seconds": 25.624,
+      "eastMeters": 0.73465,
+      "northMeters": 0.22264,
+      "accuracy": 10.344672,
+      "speed": 0.0,
+      "speedAccuracy": 0.19886872
+    },
+    {
+      "seconds": 26.795,
+      "eastMeters": 0.73465,
+      "northMeters": 0.22264,
+      "accuracy": 10.564323,
+      "speed": 0.0,
+      "speedAccuracy": 0.37156245
+    },
+    {
+      "seconds": 27.963,
+      "eastMeters": 0.8396,
+      "northMeters": 0.89056,
+      "accuracy": 10.52128,
+      "speed": 0.0,
+      "speedAccuracy": 0.35011426
+    },
+    {
+      "seconds": 29.085,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 10.634979,
+      "speed": 0.0,
+      "speedAccuracy": 0.33019516
+    },
+    {
+      "seconds": 30.256,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 10.78937,
+      "speed": 0.0,
+      "speedAccuracy": 0.45148027
+    },
+    {
+      "seconds": 31.405,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 10.88392,
+      "speed": 0.0,
+      "speedAccuracy": 0.4324978
+    },
+    {
+      "seconds": 32.556,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 10.973843,
+      "speed": 0.0,
+      "speedAccuracy": 0.39999574
+    },
+    {
+      "seconds": 33.712,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 11.154019,
+      "speed": 0.0,
+      "speedAccuracy": 0.69602114
+    },
+    {
+      "seconds": 34.864,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 11.29477,
+      "speed": 0.0,
+      "speedAccuracy": 0.40095922
+    },
+    {
+      "seconds": 36.031,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 11.565752,
+      "speed": 0.0,
+      "speedAccuracy": 0.4500062
+    },
+    {
+      "seconds": 37.199,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 11.585093,
+      "speed": 0.0,
+      "speedAccuracy": 0.42772034
+    },
+    {
+      "seconds": 38.33,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 12.143208,
+      "speed": 0.0,
+      "speedAccuracy": 0.5024978
+    },
+    {
+      "seconds": 39.494,
+      "eastMeters": 0.8396,
+      "northMeters": 0.77924,
+      "accuracy": 12.193065,
+      "speed": 0.0,
+      "speedAccuracy": 0.34982014
+    },
+    {
+      "seconds": 40.651,
+      "eastMeters": 0.94455,
+      "northMeters": 1.00188,
+      "accuracy": 12.32227,
+      "speed": 0.0,
+      "speedAccuracy": 0.27957818
+    },
+    {
+      "seconds": 41.823,
+      "eastMeters": 0.8396,
+      "northMeters": 1.00188,
+      "accuracy": 12.325068,
+      "speed": 0.0,
+      "speedAccuracy": 0.45768565
+    },
+    {
+      "seconds": 42.983,
+      "eastMeters": 0.8396,
+      "northMeters": 1.00188,
+      "accuracy": 12.059809,
+      "speed": 0.0,
+      "speedAccuracy": 0.24594972
+    },
+    {
+      "seconds": 44.167,
+      "eastMeters": 0.8396,
+      "northMeters": 1.00188,
+      "accuracy": 12.01435,
+      "speed": 0.0,
+      "speedAccuracy": 0.22543463
+    },
+    {
+      "seconds": 45.333,
+      "eastMeters": 0.8396,
+      "northMeters": 1.00188,
+      "accuracy": 11.998525,
+      "speed": 0.0,
+      "speedAccuracy": 0.2451959
+    },
+    {
+      "seconds": 46.49,
+      "eastMeters": 0.8396,
+      "northMeters": 1.00188,
+      "accuracy": 11.72465,
+      "speed": 0.0,
+      "speedAccuracy": 0.2349711
+    },
+    {
+      "seconds": 47.646,
+      "eastMeters": 0.8396,
+      "northMeters": 1.00188,
+      "accuracy": 11.607657,
+      "speed": 0.0,
+      "speedAccuracy": 0.28806847
+    },
+    {
+      "seconds": 48.773,
+      "eastMeters": 0.73465,
+      "northMeters": 1.00188,
+      "accuracy": 11.302441,
+      "speed": 0.0,
+      "speedAccuracy": 0.34645438
+    },
+    {
+      "seconds": 49.933,
+      "eastMeters": 0.73465,
+      "northMeters": 1.00188,
+      "accuracy": 11.153945,
+      "speed": 0.0,
+      "speedAccuracy": 0.4180283
+    },
+    {
+      "seconds": 51.105,
+      "eastMeters": 0.8396,
+      "northMeters": 1.44716,
+      "accuracy": 11.159686,
+      "speed": 0.0,
+      "speedAccuracy": 0.32218835
+    },
+    {
+      "seconds": 52.297,
+      "eastMeters": 0.8396,
+      "northMeters": 1.55848,
+      "accuracy": 11.048716,
+      "speed": 0.0,
+      "speedAccuracy": 0.2923681
+    },
+    {
+      "seconds": 53.474,
+      "eastMeters": 0.8396,
+      "northMeters": 1.55848,
+      "accuracy": 10.912252,
+      "speed": 0.0,
+      "speedAccuracy": 0.35130772
+    },
+    {
+      "seconds": 54.629,
+      "eastMeters": 0.8396,
+      "northMeters": 1.55848,
+      "accuracy": 10.848306,
+      "speed": 0.0,
+      "speedAccuracy": 0.30404076
+    },
+    {
+      "seconds": 55.769,
+      "eastMeters": 0.73465,
+      "northMeters": 1.44716,
+      "accuracy": 10.756734,
+      "speed": 0.0,
+      "speedAccuracy": 0.44151706
+    },
+    {
+      "seconds": 56.951,
+      "eastMeters": 0.73465,
+      "northMeters": 1.44716,
+      "accuracy": 10.910166,
+      "speed": 0.0,
+      "speedAccuracy": 0.3072862
+    }
+  ]
+}

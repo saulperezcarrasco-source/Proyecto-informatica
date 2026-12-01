@@ -224,7 +224,8 @@ class _NavigationScreenState extends State<NavigationScreen>
                                       context: context,
                                       isScrollControlled: true,
                                       builder: (_) => GpsDiagnosticsPanel(
-                                        navigationStatus: () => nav.status,
+                                        navigationStatus: () =>
+                                            '${nav.status}\n${nav.gpsTelemetry}',
                                       ),
                                     ),
                                     child: const Text('Estado del GPS'),
