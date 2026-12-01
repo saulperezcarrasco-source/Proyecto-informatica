@@ -1,0 +1,26 @@
+{
+    "noNetwork":  true,
+    "before":  {
+                   "updates":  1,
+                   "native":  17,
+                   "held":  16,
+                   "received":  17
+               },
+    "middle":  {
+                   "updates":  1,
+                   "native":  33,
+                   "held":  32,
+                   "received":  33
+               },
+    "after":  {
+                  "updates":  1,
+                  "native":  51,
+                  "held":  50,
+                  "received":  51
+              },
+    "distanceBefore":  352,
+    "distanceAfter":  352,
+    "wifi":  "0",
+    "data":  "0",
+    "scope":  "RVVL 7 Android 16, quieto junto a ventana, GPS adquirido; sin coordenadas ni numero de serie"
+}

@@ -59,6 +59,35 @@ la SIM de datos activa es otra suscripción. Se verificó el comando admitido
 `Active default network: none`, y se restauró con `enable`. La primera
 comprobación intermedia fue con Wi-Fi apagado, sin afirmar desconexión total.
 
+## Verificación final aprobada en el teléfono
+
+**PASS con el APK normal 1.6.3-demo+15, en el RVVL 7 real quieto junto a una
+ventana**, tras adquirir señal. Wi-Fi apagado, datos de la suscripción activa
+apagados y Android confirmó `Active default network: none`. Durante la ventana
+de medición las lecturas nativas aumentaron de 17 a 51 (+34), las retenidas por
+reposo de 16 a 50 y las actualizaciones de posición fiable permanecieron en 1.
+La distancia permaneció **352 → 352 m**. No era una pantalla detenida ni GPS
+simulado: siguieron llegando posiciones físicas sin internet.
+
+El diagnóstico final mostró velocidad cero, incertidumbre de velocidad 0,146
+m/s y precisión horizontal informada de 3,79 m; la app mostraba ±8 m al incluir
+la separación del punto retenido. Son estimaciones del receptor, no una medida
+de error absoluto contra una referencia de terreno. Esta prueba valida reposo
+con GPS ya adquirido; no acredita arranque en frío sin red en interiores.
+
+El APK normal del emulador también pasó: 209 → 96 → 0 m con movimiento simulado,
+209 m estables en reposo, llegada, diagnóstico, reanudación y pausa manual.
+Ambos dispositivos tienen el mismo APK, comprobado por SHA256. 92 pruebas
+locales y análisis sin incidencias. Sin cierres AndroidRuntime detectados en la
+revisión del teléfono. Se restauraron Wi-Fi, datos activos y mantener pantalla
+encendida por USB a los valores originales; quedó abierta la app normal con
+la ruta, fuera del seguimiento GPS de prueba. Se conservaron datos y favoritos.
+
+Código compilado: `746959f2e1fc4d0be890434981c6e02d80f1ef74`.
+APK universal: 208.777.350 bytes; SHA256
+`9e9c9e4e1185079d2ec4d4e323a44d3ee576871e18d68de0a77cfca22eb11be6`.
+Firma, ARM32/ARM64/x64 y alineación ZIP/ELF de 16 KB aprobadas.
+
 ## Alcance
 
 El usuario confirmó teléfono quieto y posteriormente junto a una ventana. No

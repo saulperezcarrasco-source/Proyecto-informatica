@@ -4,7 +4,11 @@
 de 43 m durante reposo. Se conserva el ancla ante pérdida de precisión y saltos
 sin movimiento, se amplía su incertidumbre sin precisión falsa y se evita llegada
 por deriva. Las regresiones fallaron antes y pasan ahora; 92 pruebas aprobadas
-y análisis limpio. Validación física final en curso, sin dar por bueno el primer intento.
+y análisis limpio. Validación física final aprobada en RVVL 7 quieto junto a
+ventana: +34 posiciones GPS sin red activa, ninguna actualización del punto y
+distancia 352 → 352 m. APK normal del emulador aprobado también con movimiento,
+llegada y pausa. Misma huella instalada en ambos; red/pantalla originales
+restauradas y favoritos conservados. Caminata física completa pendiente.
 
 1.6.2-demo+14 (1/12/2026): medición en RVVL 7/TMRV075G real Android 16;
 instalación previa era 1.5.1. GPS interior sin primer fix; junto a ventana
