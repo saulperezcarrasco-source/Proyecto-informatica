@@ -1,4 +1,10 @@
-# Navegación y búsqueda nacional — 1.6.3-demo+15
+# Navegación y búsqueda nacional — 1.6.4-demo+16
+
+El marcador mantiene el ajuste al recorrido con un margen de salida distinto
+al de entrada, evitando saltos laterales cuando el GPS oscila cerca de la vía.
+Alejarse realmente o confirmar un desvío permite mostrar la ubicación fuera de
+la ruta. Es una corrección del dibujo del punto, sin mejorar artificialmente la
+precisión del receptor ni modificar el cálculo del recorrido.
 
 Si el GPS salta mientras sigue informando reposo confirmado, se mantiene el
 último punto y no se descuenta distancia. Al empeorar la señal se amplía el

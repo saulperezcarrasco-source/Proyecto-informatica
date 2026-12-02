@@ -233,6 +233,7 @@ class NavigationController extends ChangeNotifier {
   Coordinate? _uncertainPosition, _headingAnchor;
   bool _guidanceReliable = false;
   int _deviationFixes = 0;
+  bool _snappedToRoute = false;
   int _stationaryFixes = 0;
   int _receivedFixes = 0, _heldFixes = 0, _positionUpdates = 0;
   String get gpsTelemetry =>
@@ -507,7 +508,16 @@ class NavigationController extends ChangeNotifier {
       offRoute = fix.away > 120 || _deviationFixes >= 2;
     }
     final previousPosition = position;
-    position = !offRoute && fix.away <= 12 ? fix.point : reading.coordinate;
+    // Separate entry/exit distances prevent a sub-metre GPS variation near
+    // the old 12 m cutoff from moving the marker 12 m sideways and back.
+    final snapEnter = math.min(12.0, math.max(6.0, accuracy * 1.5));
+    final snapExit = math.min(30.0, math.max(18.0, accuracy * 2));
+    if (offRoute) {
+      _snappedToRoute = false;
+    } else {
+      _snappedToRoute = fix.away <= (_snappedToRoute ? snapExit : snapEnter);
+    }
+    position = _snappedToRoute ? fix.point : reading.coordinate;
     if (previousPosition == null || meters(previousPosition, position!) >= .5) {
       _positionUpdates++;
     }

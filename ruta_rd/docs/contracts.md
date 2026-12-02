@@ -1,5 +1,10 @@
 # Contratos iniciales
 
+Marcador 1.6.4: el ajuste visual a la ruta entra a 6–12 m según precisión y
+sale a 18–30 m según precisión. Confirmar desvío desactiva el ajuste. Se usa
+la misma proyección para progreso; se evita alternar repetidamente entre
+coordenada bruta y proyectada al oscilar alrededor de 12 m.
+
 GPS 1.6.3: se confirma reposo por continuidad temporal de lecturas, conservándolo
 ante pérdida de precisión posicional mientras siga reportándose velocidad cero
 creíble. Un salto de coordenadas no descuenta distancia ni confirma llegada por

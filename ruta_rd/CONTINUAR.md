@@ -5,7 +5,7 @@ Antecedente del 20/11/2026: versión `1.0.1-demo+3`, main. Código de ese APK un
 documentación y evidencia. La etiqueta anterior `v1.0.0-demo` identifica la
 entrega histórica x64, no la actualización universal para teléfonos.
 
-Versión vigente: `1.6.3-demo+15`. El manifiesto de la entrega identifica el commit
+Versión vigente: `1.6.4-demo+16`. El manifiesto de la entrega identifica el commit
 compilado. Añade NavigationController/NavigationScreen para seguimiento GPS en
 primer plano y NationalSearch para 95.118 registros de RD en un isolate. Los
 datos comprimidos están en assets/search/places.rds: conservar esa extensión,
@@ -24,6 +24,12 @@ Evidencia vigente: docs/evidence/precision-navegacion.md. Las mediciones de
 REVVL 7 registradas para 1.1 son históricas; esta 1.2 se valida en emulador.
 
 ## Abrir el proyecto
+
+Marcador 1.6.4: NavigationController conserva estado de ajuste a la ruta con
+umbrales diferentes de entrada y salida. La condición única de 12 m producía
+saltos laterales de unos 12 m por variaciones GPS inferiores a 1 m. El estado
+se libera al alejarse o confirmarse un desvío. No cambiar la precisión reportada
+por el receptor ni fijar artificialmente al usuario cuando sale de la ruta.
 
 GPS 1.6.3: una pérdida de precisión no equivale a movimiento. Reposo confirmado
 con velocidad cero conserva el último punto y progreso incluso ante un salto

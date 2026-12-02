@@ -1,5 +1,13 @@
 # Avance
 
+1.6.4-demo+16 (1/12/2026): usuario precisa que falla el salto lateral del punto,
+no el cálculo. Se reproduce un salto de 12,245 m por cruzar el umbral de ajuste
+de 12 m con ruido GPS pequeño. Se separan márgenes de entrada y salida,
+manteniendo movimiento, salida de ruta y retorno. La caminata física de esta
+sesión fue de 1 m, insuficiente frente a precisión GPS de 10–13 m; no se declara
+validado el avance largo. [Evidencia](evidence/marcador-saltos-laterales.md).
+94 pruebas locales aprobadas y análisis limpio.
+
 1.6.3-demo+15 (1/12/2026): la prueba física intermedia descubrió un avance falso
 de 43 m durante reposo. Se conserva el ancla ante pérdida de precisión y saltos
 sin movimiento, se amplía su incertidumbre sin precisión falsa y se evita llegada
