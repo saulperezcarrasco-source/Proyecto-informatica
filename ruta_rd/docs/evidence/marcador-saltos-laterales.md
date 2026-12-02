@@ -37,3 +37,22 @@ La corrección del salto lateral está reproducida de forma determinista en
 reposo sin red de 1.6.3 siguen documentadas en rvvl7-estabilidad-gps.md y no
 sustituyen una caminata completa en esta versión.
 Validación local: 94 pruebas aprobadas y análisis sin incidencias.
+
+## APK y comprobación Android
+
+APK normal 1.6.4-demo+16 instalado y abierto en Pixel_10a. Pasó el recorrido
+GPS simulado 209 → 96 → 0 m, reposo a 209 m, diagnóstico, llegada, reanudación
+y conservación de pausa manual. La huella del APK instalado coincide con el
+archivo entregado. Firma, ARM32/ARM64/x64 y alineación ZIP/ELF de 16 KB aprobadas.
+
+Código compilado: `0294c60500b2e85ba97891f08aa1477c45570944`.
+APK de 208.777.350 bytes, SHA256:
+`0bb2a2c467f708b6cfe947ba51d44ccabfe4447ad63e90ce5239f3b6bbd6e4f2`.
+
+El teléfono dejó de aparecer por USB. El usuario eligió instalar el APK
+manualmente; no se afirma instalada ni probada físicamente 1.6.4. Queda pendiente
+confirmar el salto lateral en ese equipo y una caminata de distancia suficiente.
+Durante el registro se activó temporalmente mantener pantalla encendida por USB
+(valor original 0). Sin reconexión no se pudo restaurar: se informa al usuario
+para desactivar esa opción en ajustes de desarrollador. No se cambiaron Wi-Fi
+ni datos móviles en esta sesión.

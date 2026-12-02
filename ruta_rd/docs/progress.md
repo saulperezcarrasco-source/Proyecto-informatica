@@ -7,6 +7,11 @@ manteniendo movimiento, salida de ruta y retorno. La caminata física de esta
 sesión fue de 1 m, insuficiente frente a precisión GPS de 10–13 m; no se declara
 validado el avance largo. [Evidencia](evidence/marcador-saltos-laterales.md).
 94 pruebas locales aprobadas y análisis limpio.
+APK normal 1.6.4 comprobado en emulador: 209 → 96 → 0 m, reposo, diagnóstico,
+llegada, pausa y reanudación. Teléfono desconectado: el usuario eligió instalar
+manualmente. Confirmación física del salto lateral y caminata larga pendientes.
+Pendiente restaurar mantener pantalla encendida por USB (original 0) al no
+haber reconexión final; se comunica al usuario. No se alteró la red del teléfono.
 
 1.6.3-demo+15 (1/12/2026): la prueba física intermedia descubrió un avance falso
 de 43 m durante reposo. Se conserva el ancla ante pérdida de precisión y saltos
